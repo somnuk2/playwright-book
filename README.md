@@ -22,6 +22,10 @@ npm run test:v1:checkout
 npm run test:v1:api
 ```
 
+## Chapter 6 JavaScript example
+
+See [the Chapter 6 example](examples/chapter-06/README.md) for the five-project configuration and cross-platform workflow.
+
 ## Main legacy paths used by book v1.0
 
 - `tests/pages/`
