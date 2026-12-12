@@ -46,10 +46,26 @@ npx playwright test --config=examples/chapter-06/playwright.config.js --workers=
 | `mobile-safari` | iPhone 12 emulation (WebKit) | 4 | 0 | 0 |
 | **รวม** | | **20** | **0** | **0** |
 
+## GitHub Actions ข้ามระบบปฏิบัติการ
+
+Workflow [Playwright Chapter 6 Cross-Platform](https://github.com/somnuk2/playwright-book/actions/workflows/chapter-06-cross-platform.yml) รันบน push, pull request และสั่งรันเองได้ด้วย `workflow_dispatch` ผลรันจริงครั้งที่ 2:
+
+[เปิดผลรัน GitHub Actions](https://github.com/somnuk2/playwright-book/actions/runs/48934203068)
+
+ผลรันบน commit `5a2863de07211e632b6063a184dee7639977c2ce`: **15/15 jobs ผ่าน** (3 ระบบปฏิบัติการ × 5 โปรเจกต์)
+
+| ระบบปฏิบัติการ | Chromium | Firefox | WebKit | mobile-Chrome | mobile-Safari |
+| --- | --- | --- | --- | --- | --- |
+| Ubuntu 24.04 | ผ่าน | ผ่าน | ผ่าน | ผ่าน | ผ่าน |
+| macOS | ผ่าน | ผ่าน | ผ่าน | ผ่าน | ผ่าน |
+| Windows | ผ่าน | ผ่าน | ผ่าน | ผ่าน | ผ่าน |
+
+การรันครั้งแรกใช้ `ubuntu-latest` ซึ่งขณะนั้นชี้ไป Ubuntu 26.04 ที่ Playwright 1.60 ยังไม่รองรับ WebKit จึง pin runner เป็น Ubuntu 24.04 ก่อนรันครั้งที่ 2 ซึ่งผ่านครบทั้ง 15 jobs
+
 ## ผลรวมและหมายเหตุ
 
 รวมผลจากสองคำสั่ง: **214 ผ่าน, 2 ข้าม, 0 ล้มเหลว** (นับการรันทดสอบของแต่ละ suite แยกกัน)
 
 การรันชุดหลักครั้งแรกพบ race condition ใน test เรียงสินค้า Z→A บน Firefox เนื่องจาก test อาจสั่ง sort ก่อนโหลดรายการสินค้าครบ จึงเพิ่มการรอให้รายการสินค้าพร้อมก่อน sort ใน `tests/specs/catalog/sort_and_add.spec.ts` แล้วรันชุดหลักใหม่ ผลรอบยืนยันคือ 194 ผ่าน, 2 ข้าม, 0 ล้มเหลว การแก้ไข test นี้รวมอยู่ใน commit ที่ระบุข้างต้น
 
-ทดสอบบน Windows เท่านั้น ไม่ได้รันจริงบน macOS หรือ Linux จาก GitHub Actions คลัง GitHub ไม่มี workflow หรือ workflow run ที่เปิดใช้งานในขณะตรวจสอบ ไฟล์ workflow ของบทที่ 6 เป็นตัวอย่างที่เอกสารระบุให้คัดลอกไปไว้ใน `.github/workflows` ก่อนเปิดใช้งาน จึงไม่มีลิงก์ผลรัน Actions ให้แนบ
+การทดสอบในเครื่องรันบน Windows ส่วนผลข้ามระบบปฏิบัติการมาจาก GitHub Actions ตามลิงก์และตารางด้านบน

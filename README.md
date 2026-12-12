@@ -8,7 +8,7 @@ The book v1.0 text uses Sauce Demo-style learning scenarios. This repository run
 
 Download the book v1.0 code from the [`book-v1.0.0` tag](https://github.com/somnuk2/playwright-book/tree/book-v1.0.0) or as a [ZIP archive](https://github.com/somnuk2/playwright-book/archive/refs/tags/book-v1.0.0.zip).
 
-Verified locally on Windows on 2026-12-12 with Playwright 1.60.0. The source commit was `68d6e0aa3e1aa122c32b0db8127e5a86bf019301`. The full-suite run included a local test-only readiness wait in `tests/specs/catalog/sort_and_add.spec.ts`; that uncommitted test adjustment is not part of the tagged commit.
+Verified locally on Windows on 2026-12-12 with Playwright 1.60.0 against the code committed as `870dc73d1af3da5d278f9acd190e662d1b6e12c8`. The full-suite run waits for products to load before sorting in `tests/specs/catalog/sort_and_add.spec.ts`; this test synchronization is included in the tagged commit.
 
 The root suite covers the chapter tests and legacy book examples:
 
@@ -30,7 +30,7 @@ Firefox skips the two mobile-only viewport/geolocation examples. The separate Ch
 npx playwright test --config=examples/chapter-06/playwright.config.js --workers=4 --reporter=json
 ```
 
-These are Windows-local results, not cross-platform CI results. The Chapter 6 workflow is provided as a template to copy into `.github/workflows`; GitHub currently reports no enabled workflows or workflow runs for this repository, so there is no real Actions run to link.
+The Chapter 6 cross-platform workflow is enabled at `.github/workflows/chapter-06-cross-platform.yml`. Its [successful run](https://github.com/somnuk2/playwright-book/actions/runs/48934203068) completed all 15 jobs across Ubuntu 24.04, macOS, and Windows on commit `5a2863de07211e632b6063a184dee7639977c2ce`.
 
 ## Install
 

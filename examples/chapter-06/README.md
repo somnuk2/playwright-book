@@ -22,4 +22,8 @@ npx playwright show-report examples/chapter-06/playwright-report
 
 ## รันข้ามระบบปฏิบัติการด้วย GitHub Actions
 
-คัดลอก `examples/ci/chapter-06-cross-platform.yml` ไปยัง `.github/workflows/chapter-06-cross-platform.yml` เพื่อให้ GitHub Actions รันตัวอย่างนี้บน Windows, macOS และ Linux และอัปโหลดหลักฐานแยกตามระบบปฏิบัติการและชุดการตั้งค่า
+เปิดใช้ workflow `Playwright Chapter 6 Cross-Platform` แล้วที่ `.github/workflows/chapter-06-cross-platform.yml` โดยรันเมื่อ push, pull request และสั่งรันเองได้จาก GitHub Actions ด้วย `workflow_dispatch` เมทริกซ์ครอบคลุม Ubuntu 24.04, macOS และ Windows กับห้าโปรเจกต์เบราว์เซอร์ รวม 15 jobs
+
+ผลรันจริงที่ผ่านครบ 15 jobs: [GitHub Actions run #2](https://github.com/somnuk2/playwright-book/actions/runs/48934203068) บน commit `5a2863de07211e632b6063a184dee7639977c2ce`
+
+ไฟล์ `examples/ci/chapter-06-cross-platform.yml` เป็นสำเนาตัวอย่างของ workflow ที่เปิดใช้งานอยู่
