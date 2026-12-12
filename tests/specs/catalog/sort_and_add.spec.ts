@@ -6,6 +6,7 @@ test('sort products Z to A and add backpack to cart', async ({ page }) => {
   await new LoginPage(page).loginAsStandardUser();
   const inventory = new InventoryPage(page);
   await inventory.expectLoaded();
+  await expect(page.getByTestId('product-name')).toHaveCount(4);
   await inventory.sortBy('za');
   await expect(page.getByTestId('product-name').first()).toHaveText('Sauce Labs Fleece Jacket');
   const names = await inventory.productNames();
